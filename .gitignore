@@ -1,0 +1,30 @@
+# Ambiente Virtual
+.venv/
+
+# Variáveis de ambiente
+.env
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+
+# VS Code
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Banco SQLite
+*.db
+
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Uploads
+uploads/
+
+# Sistema
+.DS_Store
+Thumbs.db
