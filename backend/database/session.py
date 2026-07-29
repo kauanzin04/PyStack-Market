@@ -5,7 +5,7 @@ from backend.core.config import settings
 
 engine = create_engine(settings.DATABASE_URL)
 
-session_local = sessionmaker(
+SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
     bind=engine
@@ -13,7 +13,7 @@ session_local = sessionmaker(
 
 
 def get_db():
-    db = session_local()
+    db = SessionLocal()
 
     try:
         yield db

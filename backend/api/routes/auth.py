@@ -1,13 +1,15 @@
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
 from backend.database.session import get_db
 
-from backend.schemas.auth import LoginSchema, TokenSchema
-from backend.services.auth_service import get_user_by_email
+from backend.schemas.auth import TokenSchema
+from backend.services.auth_service import get_user_by_username
 
 from backend.core.security import verify_password
 from backend.core.jwt import create_access_token
+
 
 router = APIRouter(
     prefix="/auth",
@@ -20,28 +22,28 @@ router = APIRouter(
     response_model=TokenSchema
 )
 def login(
-    data: LoginSchema,
+    form_data: OAuth2PasswordRequestForm = Depends(),
     db: Session = Depends(get_db)
 ):
 
-    user = get_user_by_email(
+    user = get_user_by_username(
         db,
-        data.email
+        form_data.username
     )
 
     if user is None:
         raise HTTPException(
             status_code=401,
-            detail="Email ou senha inválidos."
+            detail="Usuário ou senha inválidos."
         )
 
     if not verify_password(
-        data.password,
+        form_data.password,
         user.password_hash
     ):
         raise HTTPException(
             status_code=401,
-            detail="Email ou senha inválidos."
+            detail="Usuário ou senha inválidos."
         )
 
     access_token = create_access_token(

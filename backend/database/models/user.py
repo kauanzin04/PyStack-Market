@@ -81,3 +81,14 @@ class User(Base):
     role: Mapped["Role"] = relationship(
         "Role"
     )
+
+    cart = relationship(
+    "Cart",
+    back_populates="user",
+    uselist=False
+    )
+    
+    orders = relationship(
+    "Order",
+    back_populates="user"
+)

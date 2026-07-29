@@ -1,7 +1,6 @@
 from fastapi import FastAPI
 
-from backend.api.routes import users
-from backend.api.routes import auth
+from backend.api.routes import users, auth, products, categories, cart, orders, payments, admin
 
 app = FastAPI(
     title="PyStack Market API",
@@ -11,7 +10,12 @@ app = FastAPI(
 
 app.include_router(users.router)
 app.include_router(auth.router)
-
+app.include_router(products.router)
+app.include_router(categories.router)
+app.include_router(cart.router)
+app.include_router(orders.router)
+app.include_router(payments.router)
+app.include_router(admin.router)
 
 @app.get("/")
 def home():

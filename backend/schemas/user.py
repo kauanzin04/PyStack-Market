@@ -17,9 +17,10 @@ class UserResponse(BaseModel):
     last_name: str
     username: str
     email: EmailStr
+    bio: str
+    profile_picture: str
     is_active: bool
     created_at: datetime
 
     class Config:
         from_attributes = True
-
